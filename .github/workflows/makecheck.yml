@@ -2,9 +2,9 @@ name: make check
 
 on:
   push:
-    branches: [ develop ]
+    branches: [ master ]
   pull_request:
-    branches: [ develop, master ]
+    branches: [ master ]
 
 jobs:
   tests:
