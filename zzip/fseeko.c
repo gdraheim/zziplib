@@ -563,6 +563,7 @@ zzip_entry_findfile(FILE* disk, char* filename, ZZIP_ENTRY* _zzip_restrict entry
             continue;
         }
     }
+    /* assert(entry == 0); */
     errno = ENOENT;
     return 0;
 }
@@ -615,6 +616,7 @@ zzip_entry_findmatch(FILE* disk, char* filespec, ZZIP_ENTRY* _zzip_restrict entr
             continue;
         }
     }
+    /* assert(entry == 0); */
     errno = ENOENT;
     return 0;
 }
