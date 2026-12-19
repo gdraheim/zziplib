@@ -177,7 +177,7 @@ struct zzip_extra_block {      /* fetch.h macros do not need this struct */
 #define zzip_extra_block_headerlength (2U + 2U)
 
 /* Zip64 extras block */
-struct zzip_extra_zip64 {
+struct zzip_extra_block_zip64 {
 #define ZZIP_EXTRA_ZIP64_MAGIC      0x0001
 #define ZZIP_EXTRA_ZIP64_CHECK(__p) ZZIP_CHECKEXTRA(__p, ZZIP_EXTRA_ZIP64_MAGIC)
     zzip_byte_t z_datatype[2];  /* extras signature 0x0001 */
@@ -185,7 +185,15 @@ struct zzip_extra_zip64 {
     zzip_byte_t z_usize[8];     /* original size */
     zzip_byte_t z_csize[8];     /* compressed size */
     zzip_byte_t z_offset[8];    /* offset from file header */
-    zzip_byte_t z_diskstart[4]; /* disk where the file starts */
+} ZZIP_GNUC_PACKED;
+
+struct zzip_extra_zip64 {
+    zzip_byte_t z_datatype[2];  /* extras signature 0x0001 */
+    zzip_byte_t z_datasize[2];  /* structure length 0x0010 */
+    zzip_byte_t z_usize[8];     /* original size */
+    zzip_byte_t z_csize[8];     /* compressed size */
+    zzip_byte_t z_offset[8];    /* offset from file header */
+    zzip_byte_t z_diskstart[4]; /* disk where the file starts (optional) */
 } ZZIP_GNUC_PACKED;
 
 /* Zip64 end of central dir locator */

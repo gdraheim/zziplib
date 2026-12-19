@@ -59,8 +59,6 @@
 #define ____ }
 #endif
 
-/* a zip64 extra block without the (optional) diskstart field */
-#define ZZIP_FILE_ZIP64_MIN (sizeof(struct zzip_extra_zip64) - 4)
 
 /* clang-format off */
 #define DEBUG 1
@@ -685,13 +683,13 @@ zzip_disk_entry_fopen(ZZIP_DISK* disk, ZZIP_DISK_ENTRY* entry)
     zzip_byte_t* start = zzip_file_header_to_data(header);
     if ((csize & 0xFFFFu) == 0xFFFFu) {
         DBG1("need zip64 extras");
-        struct zzip_extra_zip64* zip64 =
-            (struct zzip_extra_zip64*) zzip_file_header_to_extras(header);
+        struct zzip_extra_block_zip64* zip64 =
+            (struct zzip_extra_block_zip64*) zzip_file_header_to_extras(header);
         if ((zzip_byte_t*) zip64 < disk->buffer || (zzip_byte_t*) zip64 > disk->endbuf ||
-            ZZIP_FILE_ZIP64_MIN > (zzip_size_t) (disk->endbuf - (zzip_byte_t*) zip64))
+            sizeof(*zip64) > (zzip_size_t) (disk->endbuf - (zzip_byte_t*) zip64))
             goto error;
         if (ZZIP_EXTRA_ZIP64_CHECK(zip64)) {
-            csize = zzip_extra_zip64_csize(zip64);
+            csize = zzip_extra_block_zip64_csize(zip64);
         }
     }
 
@@ -701,14 +699,14 @@ zzip_disk_entry_fopen(ZZIP_DISK* disk, ZZIP_DISK_ENTRY* entry)
            this field in a local file header is wrong on a number of levels. Specifically
            that the zip64 extended field value points to yet another header but it is
            actually used to point to the actual data portion instead. Disabled by default. */
-        struct zzip_extra_zip64* zip64 =
-            (struct zzip_extra_zip64*) zzip_file_header_to_extras(header);
+        struct zzip_extra_block_zip64* zip64 =
+            (struct zzip_extra_block_zip64*) zzip_file_header_to_extras(header);
         if ((zzip_byte_t*) zip64 < disk->buffer || (zzip_byte_t*) zip64 > disk->endbuf ||
-            ZZIP_FILE_ZIP64_MIN > (zzip_size_t) (disk->endbuf - (zzip_byte_t*) zip64))
+            sizeof(*zip64) > (zzip_size_t) (disk->endbuf - (zzip_byte_t*) zip64))
             goto error;
         if (ZZIP_EXTRA_ZIP64_CHECK(zip64)) {
             zzip_off64_t offset =
-                zzip_extra_zip64_offset(zip64); /* offset of local header record */
+                zzip_extra_block_zip64_offset(zip64); /* offset of local header record */
             if (offset && zzip_use_file_header_zip64_offset) {
                 start = disk->buffer + offset; /* but points directly to the data portion */
                 if (disk->buffer > start || start + csize >= disk->endbuf) {
