@@ -24,7 +24,7 @@
 #include "unzzipdir-zip.h"
 
 /* sizeof returns the size in bytes */
-#define LENGTH(_array) (sizeof(_array) / sizeof(_array[0])
+#define LENGTH(_array) (sizeof(_array) / sizeof(_array[0]))
 
 static const char* comprlevel[] = /* .. */
     {"stored", "shrunk", "redu:1", "redu:2", "redu:3", "redu:4",
@@ -97,7 +97,7 @@ unzzip_list(int argc, char** argv, int verbose)
             else {
                 long long   csize = entry->d_csize;
                 unsigned    compr = entry->d_compr;
-                const char* defl  = (compr < LENGTH(comprlevel) ? comprlevel[compr] : "(redu)";
+                const char* defl  = (compr < LENGTH(comprlevel)) ? comprlevel[compr] : "(redu)";
                 printf("%lli/%lli %s %s\n", usize, csize, defl, name);
             }
         }
@@ -117,8 +117,7 @@ unzzip_list(int argc, char** argv, int verbose)
                     else {
                         long long   csize = entry->d_csize;
                         unsigned    compr = entry->d_compr;
-                        const char* defl =
-                            (compr < LENGTH(comprlevel) ? comprlevel[compr] : "(redu)";
+                        const char* defl = (compr < LENGTH(comprlevel)) ? comprlevel[compr] : "(redu)";
                         printf("%lli/%lli %s %s\n", usize, csize, defl, name);
                     }
                     break; /* match loop */
