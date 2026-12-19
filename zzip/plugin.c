@@ -54,11 +54,11 @@ zzip_filesize(int fd)
 #if defined(_WIN32) && ! defined(__CYGWIN__) && ! defined(__MSYS__)
 /** On native Windows (MSVC/MSVCRT), low-level I/O functions differ from POSIX
  * semantics and headers.
- * 
+ *
  * MSVC/MSVCRT provides:
  *   int read(int _FileHandle,void *_DstBuf,unsigned int _MaxCharCount);
  *   int write(int _Filehandle,const void *_Buf,unsigned int _MaxCharCount);
- * 
+ *
  * instead of POSIX:
  *   ssize_t read(int fd, void* buf, size_t len);
  *   ssize_t write(int fd, const void* buf, size_t len);
