@@ -52,8 +52,7 @@ rezzip_make(int argc, char** argv)
             if (! output) {
                 fprintf(stderr, "|did not open %s: \n", argv[argn]);
                 fprintf(stderr, "|%s: %s\n", argv[argn], zzip_strerror_of(dir));
-                close(input);
-                continue;
+                goto nextfile;
             }
 
             while (0 < (n = read(input, buf, 16))) {
@@ -61,6 +60,8 @@ rezzip_make(int argc, char** argv)
             }
             zzip_close(output);
         }
+
+    nextfile:
         close(input);
     }
     zzip_dir_close(dir);
