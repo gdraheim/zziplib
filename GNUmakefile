@@ -9,7 +9,7 @@ NINJA=ninja
 TWINE=twine
 PREFIX=$$HOME/local
 PYTHON3=python3
-MINPYTHON=3.8
+MINPYTHON=3.9
 GIT=git
 ALL=all
 
