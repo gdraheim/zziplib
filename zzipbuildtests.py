@@ -9,7 +9,7 @@ __copyright__ = "(C) Guido Draheim, all rights reserved"""
 __version__ = "0.13.81"
 __contact__ = "https://github.com/gdraheim/zziplib"
 
-from typing import Union, Optional, Tuple, List, Iterator, NamedTuple, Mapping, Sequence
+from typing import Union, Optional, Tuple, List, Iterator, NamedTuple, Mapping, Sequence, cast
 import subprocess
 import os
 import os.path
@@ -306,7 +306,7 @@ class ZZiplibBuildTest(unittest.TestCase):
         values = json.loads(values)
         if not values or "NetworkSettings" not in values[0]:
             logg.critical(" %s inspect %s => %s ", docker, name, values)
-        return values[0]["NetworkSettings"]["IPAddress"]  # type: ignore[index]
+        return cast(str, values[0]["NetworkSettings"]["IPAddress"])  # type: ignore[index]
     def local_image(self, image: str) -> str:
         """ attach local centos-repo / opensuse-repo to docker-start enviroment.
             Effectivly when it is required to 'docker start centos:x.y' then do
