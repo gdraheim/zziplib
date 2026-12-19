@@ -333,9 +333,6 @@ zzip_disk_entry_to_file_header(ZZIP_DISK* disk, struct zzip_disk_entry* entry)
 zzip__new__ char*
 zzip_disk_entry_strdup_name(ZZIP_DISK* disk, struct zzip_disk_entry* entry)
 {
-    ___ char*   name = 0;
-    zzip_size_t len;
-
     if (! disk || ! entry) {
         errno = EINVAL;
         return 0;
@@ -346,7 +343,8 @@ zzip_disk_entry_strdup_name(ZZIP_DISK* disk, struct zzip_disk_entry* entry)
         return 0;
     }
 
-    len = zzip_disk_entry_namlen(entry);
+    ___ char*   name = 0;
+    zzip_size_t len = zzip_disk_entry_namlen(entry);
     if (len) {
         name = zzip_disk_entry_to_filename(entry);
     }
