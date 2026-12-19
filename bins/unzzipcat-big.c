@@ -71,7 +71,7 @@ unzzip_cat(int argc, char** argv, int extract)
     }
 
     if (argc == 2) { /* print directory list */
-        ZZIP_ENTRY* entry = zzip_entry_findfirst(disk);
+        ZZIP_ENTRY* _zzip_restrict entry = zzip_entry_findfirst(disk);
         for (; entry; entry = zzip_entry_findnext(entry)) {
             char* name = zzip_entry_strdup_name(entry);
             FILE* out  = stdout;
@@ -92,20 +92,24 @@ unzzip_cat(int argc, char** argv, int extract)
                 fclose(out);
             free(name);
         }
+        if (entry)
+            zzip_entry_free(entry);
         goto cleanup;
     }
 
     if (argc == 3 && ! extract) { /* list from one spec */
-        ZZIP_ENTRY* entry = 0;
+        ZZIP_ENTRY* _zzip_restrict entry = 0;
         while ((entry = zzip_entry_findmatch(disk, argv[2], entry, 0, 0))) {
             unzzip_big_entry_fprint(entry, stdout);
         }
+        if (entry)
+            zzip_entry_free(entry);
         goto cleanup;
     }
 
     for (argn = 1; argn < argc;
          argn++) { /* list only the matching entries - each in order of commandline */
-        ZZIP_ENTRY* entry = zzip_entry_findfirst(disk);
+        ZZIP_ENTRY* _zzip_restrict entry = zzip_entry_findfirst(disk);
         for (; entry; entry = zzip_entry_findnext(entry)) {
             char* name = zzip_entry_strdup_name(entry);
             DBG3(".. check '%s' to zip '%s'", argv[argn], name);
@@ -124,11 +128,12 @@ unzzip_cat(int argc, char** argv, int extract)
                 if (extract)
                     fclose(out);
                 free(name);
-                zzip_entry_free(entry);
                 break; /* match loop */
             }
             free(name);
         }
+        if (entry)
+            zzip_entry_free(entry);
     }
 
 cleanup:
