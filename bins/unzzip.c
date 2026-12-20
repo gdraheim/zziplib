@@ -155,7 +155,7 @@ FILE*
 create_fopen(char* name, char* mode, int subdirs)
 {
     char file_name[PATH_MAX];
-    int err = normpath(name, file_name, PATH_MAX);
+    int  err = normpath(name, file_name, PATH_MAX);
     if (err) {
         fprintf(stderr, "ERROR: %s: %s\n", strerror(err), name);
         return NULL;
