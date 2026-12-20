@@ -7,7 +7,7 @@
 [![py lint](https://github.com/gdraheim/zziplib/actions/workflows/lintcheck.yml/badge.svg?event=push&branch=master)](https://github.com/gdraheim/zziplib/actions/workflows/lintcheck.yml)
 [![py types](https://github.com/gdraheim/zziplib/actions/workflows/typecheck.yml/badge.svg?event=push&branch=master)](https://github.com/gdraheim/zziplib/actions/workflows/typecheck.yml)
 [![py style](https://github.com/gdraheim/zziplib/actions/workflows/stylecheck.yml/badge.svg?event=push&branch=master)](https://github.com/gdraheim/zziplib/actions/workflows/stylecheck.yml)
-(manpages)
+<small>(manpages)</small>
 
 ... **please switch to 'cmake' based builds** ... 
 
