@@ -150,7 +150,7 @@ zzip_mem_entry_pipe(ZZIP_MEM_DISK* disk, ZZIP_MEM_ENTRY* entry, FILE* out)
 static void
 zzip_mem_entry_make(ZZIP_MEM_DISK* disk, ZZIP_MEM_ENTRY* entry)
 {
-    char file_name[PATH_MAX];
+    char  file_name[PATH_MAX];
     FILE* file;
 
     int err = normpath(entry->zz_name, file_name, PATH_MAX);
@@ -159,7 +159,7 @@ zzip_mem_entry_make(ZZIP_MEM_DISK* disk, ZZIP_MEM_ENTRY* entry)
         return;
     }
 
-    file = fopen (file_name, "wb");
+    file = fopen(file_name, "wb");
 
     if (file) {
         zzip_mem_entry_pipe(disk, entry, file);
