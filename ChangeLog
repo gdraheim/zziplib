@@ -1,3 +1,12 @@
+2026-12-19
+   * drop usage of 'develop' branch - create stable release branch 'v0.13'
+   * fixes for memory leaks - submitted by Alexandra Diupina (Astra Linux)
+   * minpython 3.9 for testing
+   * fixes for outofbounds reads - submitted by Sewon Ahn
+   * fixes for corrupted zips and CVEs - submitted by Valentin LeFebre (SuSE Labs)
+   * introduced shorter zzip_extra_block_zip64 for mapped directory parsing
+   * adding security.md to guide AIs for contacts
+
 2025-05-30
    * change zzip/fetch.h to zzip_byte_t* 'to_extras' as reported by afl compiler warning
    * fix ((A & B) == B) as reported by afl compiler warning
