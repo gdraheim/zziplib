@@ -126,19 +126,26 @@ mans: testmanpages
 testmanpages: ; cd docs && $(MAKE) $@ BUILD=$(realpath $(BUILD))
 
 # release .............................
-version: ; $(MAKE) nextversion
+version:
+	echo : use $(MAKE) nextversion
+	echo : or $(MAKE) v0.13.*
 nextversion:
 	oldv=`sed -e '/zziplib.VERSION/!d' -e 's:.*zziplib.VERSION."::' -e 's:".*::' CMakeLists.txt` \
 	; oldr=`echo $$oldv | sed -e 's:.*[.]::'` ; newr=`expr $$oldr + 1` \
 	; newv=`echo $$oldv | sed -e "s:[.]$$oldr\$$:.$$newr:"` \
 	; echo "$$oldv -> $$newv" \
-	; sed -i -e "s:$$oldv:$$newv:" pyproject.toml \
-	; sed -i -e "s:$$oldv:$$newv:" vcpkg.json conanfile.py \
-	; sed -i -e "s:$$oldv:$$newv:" zziplib.spec zzipbuildtests.py \
-	; sed -i -e "s:$$oldv:$$newv:" docs/*.py docs/zzipdoc/*.py docs/zzipdoctool/*.py \
-	; sed -i -e "s:$$oldv:$$newv:" */CMakeLists.txt \
-	; sed -i -e "s:$$oldv:$$newv:" CMakeLists.txt \
-	; $(GIT) --no-pager diff -U0
+	; $(MAKE) version/$$newv
+ v0.13.%: ; version=$@; newv=$${version##v}; set -x ; $(MAKE) version/$$newv
+version/0.13.%:
+	case "$(notdir $@)" in 0.13.*) echo newversion is "$(notdir $@)" ;; *) echo BAD $@;; esac
+	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" pyproject.toml
+	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" vcpkg.json conanfile.py 
+	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" zziplib.spec zzipbuildtests.py 
+	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" docs/*.py docs/zzipdoc/*.py docs/zzipdoctool/*.py 
+	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" */CMakeLists.txt 
+	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" CMakeLists.txt 
+	$(GIT) --no-pager diff -U0
+
 checkversion versions:
 	@ $(GIT) --no-pager diff -U0
 tag:
