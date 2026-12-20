@@ -115,7 +115,8 @@ unzzip_list(int argc, char** argv, int verbose)
                     else {
                         long long   csize = entry.d_csize;
                         unsigned    compr = entry.d_compr;
-                        const char* defl = (compr < LENGTH(comprlevel)) ? comprlevel[compr] : "(redu)";
+                        const char* defl =
+                            (compr < LENGTH(comprlevel)) ? comprlevel[compr] : "(redu)";
                         printf("%lli/%lli %s %s\n", usize, csize, defl, name);
                     }
                     break; /* match loop */
