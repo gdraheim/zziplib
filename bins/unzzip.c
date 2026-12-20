@@ -75,64 +75,65 @@ exitcode(int e)
 
 /* like realpath but without resolving symlinks */
 static int
-normpath(const char *path, char *buf, size_t buflen)
+normpath(const char* path, char* buf, size_t buflen)
 {
-	char *max_path, *new_path, *old_path;
-	size_t path_len;
+    char * max_path, *new_path, *old_path;
+    size_t path_len;
 
-	if (path == NULL || buf == NULL || buflen < 3) {
-		return EINVAL;
-	}
-	if (*path == '\0') {
-		return ENOENT;
-	}
-	path_len = strlen(path);
-	if (path_len >= buflen - 2) {
-		return ENAMETOOLONG;
-	}
-	max_path = buf + buflen - 2; /* except end-NUL */
-	new_path = buf;
+    if (path == NULL || buf == NULL || buflen < 3) {
+        return EINVAL;
+    }
+    if (*path == '\0') {
+        return ENOENT;
+    }
+    path_len = strlen(path);
+    if (path_len >= buflen - 2) {
+        return ENAMETOOLONG;
+    }
+    max_path = buf + buflen - 2; /* except end-NUL */
+    new_path = buf;
     old_path = path;
-	while (*old_path != '\0') {
-		/* ignore extra "/" */
-		if (*old_path == '/') {
-			old_path++;
-			continue;
-		}
-		if (*old_path == '.') {
-			/* ignore "./" */
-			if (old_path[1] == '\0' || old_path[1] == '/') {
-				old_path++;
-				continue;
-			}
-			if (old_path[1] == '.') {
-				if (old_path[2] == '\0' || old_path[2] == '/') {
-					old_path += 2;
-					/* error "../" at root */
-					if (new_path == buf)
-						return EBADMSG;
-					/* resolve "../" by removing earlier path component */
-					while (--new_path > buf && new_path[-1] != '/');
-					continue;
-				}
-			}
-		}
-		/* copy the next pathname component. */
-		while (*old_path != '\0' && *old_path != '/') {
-			if (new_path > max_path) {
-				return ENAMETOOLONG;
-			}
-			*new_path++ = *old_path++;
-		}
-		*new_path++ = '/';
-	}
+    while (*old_path != '\0') {
+        /* ignore extra "/" */
+        if (*old_path == '/') {
+            old_path++;
+            continue;
+        }
+        if (*old_path == '.') {
+            /* ignore "./" */
+            if (old_path[1] == '\0' || old_path[1] == '/') {
+                old_path++;
+                continue;
+            }
+            if (old_path[1] == '.') {
+                if (old_path[2] == '\0' || old_path[2] == '/') {
+                    old_path += 2;
+                    /* error "../" at root */
+                    if (new_path == buf)
+                        return EBADMSG;
+                    /* resolve "../" by removing earlier path component */
+                    while (--new_path > buf && new_path[-1] != '/')
+                        ;
+                    continue;
+                }
+            }
+        }
+        /* copy the next pathname component. */
+        while (*old_path != '\0' && *old_path != '/') {
+            if (new_path > max_path) {
+                return ENAMETOOLONG;
+            }
+            *new_path++ = *old_path++;
+        }
+        *new_path++ = '/';
+    }
     if (old_path > path && old_path[-1] != '/') {
-	    /* Delete trailing slash but not a lone slash. */
-	    if (new_path != buf + 1 && new_path[-1] == '/')
+        /* Delete trailing slash but not a lone slash. */
+        if (new_path != buf + 1 && new_path[-1] == '/')
             new_path--;
     }
-	*new_path = '\0';
-	return 0; /* OK */
+    *new_path = '\0';
+    return 0; /* OK */
 }
 
 static void
