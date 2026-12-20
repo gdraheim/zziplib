@@ -138,12 +138,12 @@ nextversion:
  v0.13.%: ; version=$@; newv=$${version##v}; set -x ; $(MAKE) version/$$newv
 version/0.13.%:
 	case "$(notdir $@)" in 0.13.*) echo newversion is "$(notdir $@)" ;; *) echo BAD $@;; esac
-	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" pyproject.toml
-	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" vcpkg.json conanfile.py 
-	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" zziplib.spec zzipbuildtests.py 
-	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" docs/*.py docs/zzipdoc/*.py docs/zzipdoctool/*.py 
-	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" */CMakeLists.txt 
-	sed -i -e "s:0.13.[0123456789]*:$(notdir $@):" CMakeLists.txt 
+	sed -i -e "s:0[.]13[.][0123456789]*:$(notdir $@):" pyproject.toml
+	sed -i -e "s:0[.]13[.][0123456789]*:$(notdir $@):" vcpkg.json conanfile.py 
+	sed -i -e "s:0[.]13[.][0123456789]*:$(notdir $@):" zziplib.spec zzipbuildtests.py 
+	sed -i -e "s:0[.]13[.][0123456789]*:$(notdir $@):" docs/*.py docs/zzipdoc/*.py docs/zzipdoctool/*.py 
+	sed -i -e "s:0[.]13[.][0123456789]*:$(notdir $@):" */CMakeLists.txt 
+	sed -i -e "s:0[.]13[.][0123456789]*:$(notdir $@):" CMakeLists.txt 
 	$(GIT) --no-pager diff -U0
 
 checkversion versions:
