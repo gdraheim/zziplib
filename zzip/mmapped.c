@@ -59,7 +59,6 @@
 #define ____ }
 #endif
 
-
 /* clang-format off */
 #define DEBUG 1
 #ifdef DEBUG
@@ -344,7 +343,7 @@ zzip_disk_entry_strdup_name(ZZIP_DISK* disk, struct zzip_disk_entry* entry)
     }
 
     ___ char*   name = 0;
-    zzip_size_t len = zzip_disk_entry_namlen(entry);
+    zzip_size_t len  = zzip_disk_entry_namlen(entry);
     if (len) {
         name = zzip_disk_entry_to_filename(entry);
     }
@@ -363,7 +362,7 @@ zzip_disk_entry_strdup_name(ZZIP_DISK* disk, struct zzip_disk_entry* entry)
 
     if ((zzip_byte_t*) name < disk->buffer || /* .. */
         (zzip_byte_t*) name > disk->endbuf ||
-        len > (zzip_size_t)(disk->endbuf - (zzip_byte_t*) name)) {
+        len > (zzip_size_t) (disk->endbuf - (zzip_byte_t*) name)) {
         errno = EBADMSG;
         return 0;
     }
@@ -398,9 +397,8 @@ zzip_disk_entry_strdup_comment(ZZIP_DISK* disk, struct zzip_disk_entry* entry)
     }
 
     ___ char* text = zzip_disk_entry_to_comment(entry);
-    if ((zzip_byte_t*) text < disk->buffer ||
-        (zzip_byte_t*) text > disk->endbuf ||
-        len > (zzip_size_t)(disk->endbuf - (zzip_byte_t*) text)) {
+    if ((zzip_byte_t*) text < disk->buffer || (zzip_byte_t*) text > disk->endbuf ||
+        len > (zzip_size_t) (disk->endbuf - (zzip_byte_t*) text)) {
         errno = EBADMSG;
         return 0;
     }
@@ -506,8 +504,8 @@ zzip_disk_findfirst(ZZIP_DISK* disk)
             return 0;
         }
         if (root > disk->endbuf - sizeof(struct zzip_disk_entry) ||
-            rootsize > (zzip_size_t)(disk->endbuf - root) ||
-            zzip_disk_entry_skipto_end((struct zzip_disk_entry*)root) > disk->endbuf) {
+            rootsize > (zzip_size_t) (disk->endbuf - root) ||
+            zzip_disk_entry_skipto_end((struct zzip_disk_entry*) root) > disk->endbuf) {
             DBG1("root behind endbuf should be impossible");
             errno = EBADMSG;
             return 0;
