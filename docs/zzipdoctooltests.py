@@ -7,7 +7,7 @@
 __copyright__ = "(C) 2021 Guido Draheim"
 __contact__ = "https://github.com/gdraheim/zziplib"
 __license__ = "CC0 Creative Commons Zero (Public Domain)"
-__version__ = "0.13.81"
+__version__ = "0.13.82"
 
 import sys
 import os.path

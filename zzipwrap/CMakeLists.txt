@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.10)
-project(zzipwrap VERSION "0.13.81" LANGUAGES C)
+project(zzipwrap VERSION "0.13.82" LANGUAGES C)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/CMakeScripts")
 

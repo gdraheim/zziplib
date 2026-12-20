@@ -6,6 +6,7 @@
    * fixes for corrupted zips and CVEs - submitted by Valentin LeFebre (SuSE Labs)
    * introduced shorter zzip_extra_block_zip64 for mapped directory parsing
    * adding security.md to guide AIs for contacts
+   * release v0.13.81
 
 2025-05-30
    * change zzip/fetch.h to zzip_byte_t* 'to_extras' as reported by afl compiler warning

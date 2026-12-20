@@ -12,7 +12,7 @@ class ZZipLibRecipe(ConanFile):
     # generators = "CMakeToolchain", "CMakeDeps"
     settings = "os", "compiler", "build_type", "arch"
     name = "zziplib"
-    version = "0.13.81"
+    version = "0.13.82"
     URL = "https://github.com/gdraheim/zziplib/"
     license = "NA"
 
