@@ -21,7 +21,8 @@
 
 #include <time.h>
 
-#include <zzip/file.h> /* PATH_MAX */
+#include <zzip/file.h>
+#include <zzip/__param.h>
 
 #define ___  {
 #define ____ }
